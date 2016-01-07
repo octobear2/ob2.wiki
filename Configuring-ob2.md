@@ -59,3 +59,66 @@ I[2016-01-07 14:32:39,812][ob2.config]   -> functions.py loaded
 I[2016-01-07 14:32:40,218][root] Hello world!
 I[2016-01-07 14:32:40,219][root] My first ob2 config
 ```
+
+### Next steps
+
+You should look at all the key value pairs in the [default config.yaml](https://github.com/octobear2/ob2/blob/master/config/config.yaml), and override the ones that you want to change. You should add some assignments for your course, and then configure the autograder jobs for them.
+
+## Paths in config.yaml
+
+If a key ends in `_path`, then ob2 assumes that it refers to a filesystem path. You can use relative paths and ob2 will resolve them relative to the config directory. For example, if your config directory looks like:
+
+```
+/my_config_dir/
+/my_config_dir/config.yaml
+/my_config_dir/functions.py
+/my_config_dir/inst_account_forms/
+/my_config_dir/inst_account_forms/aa.pdf
+/my_config_dir/inst_account_forms/ab.pdf
+/my_config_dir/inst_account_forms/ac.pdf
+```
+
+Then, you can specify the path of the instructional account forms like this:
+
+```yaml
+inst_account_forms_path: "inst_account_forms/"
+```
+
+## Advanced uses of config.yaml
+
+Key-value pairs in `config.yaml` will override previous values. If you do not specify a value, then the default will be used. If you are configuring a key-value pair where the value is a list, then you can also tell ob2 to append to that list.
+
+**Appending to a list**
+
+```yaml
+# This overrides the previous value
+github_ta_usernames:
+- rogerhub
+
+# This appends "rogerhub" to the previous value
+github_ta_usernames_APPEND:
+- rogerhub
+```
+
+In a similar fashion, you can also update a dictionary instead of overriding it.
+
+**Updating a dictionary**
+
+```yaml
+# This overrides the previous value
+group_ta_assignments:
+  group42: Roger
+
+# This updates 1 key in the previous value
+group_ta_assignments_UPDATE:
+  group42: Roger
+```
+
+## Hooks
+
+The main purpose of the `functions.py` file is to allow you to register hooks with ob2, before it starts running. Hooks are callback functions that change the behavior of ob2. There are 4 types of hooks in ob2:
+
+* action - When a certain event occurs, your function is called (possibly with some arguments related to the event).
+* filter - Your function is used to change the value of a variable, in a way similar to `value = f(value)`. Sometimes, extra arguments are passed to your function to give you more context. You can choose to return the original value, you can choose to call functions on the value before returning it, or you can choose to return an entirely different value.
+* partial - Allows you to insert arbitrary HTML into web templates. This lets you customize your web interface, so you can insert text relevant to your course.
+* job - (This is the most important type of hook.) Defines a function for grading assignments. A job function always receives two arguments (repository and commit hash) and always returns a 2-tuple (build log and score).
