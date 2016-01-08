@@ -110,3 +110,51 @@ You need to set up GitHub OAuth in order to log in to the autograder. There are 
 ## Autograder Jobs
 
 You must configure assignments and autograder jobs before ob2 will do anything useful. See [the Autograder jobs](https://github.com/octobear2/ob2/wiki/Autograder-jobs) article for more information.
+
+## NGINX (or another reverse proxy)
+
+You should use NGINX (or similar) to proxy connections to the autograder. This is useful for multiplexing multiple websites (you might want to run a course website in addition to the autograder) and HTTPS termination (required if you want your autograder to be secure). Here is an abbreviated version of the CS162 virtual host configuration:
+
+```nginx
+server {
+    listen 80;
+    server_name cs162.eecs.berkeley.edu;
+    return 302 https://$server_name$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    server_name cs162.eecs.berkeley.edu;
+
+    # (SSL settings are omitted)
+    # You should consult your system administrator for more
+    # information about your server's SSL certificate
+
+    # For the course website (runs on localhost port 5000)
+    location / {
+        proxy_pass         http://127.0.0.1:5000/;
+
+        proxy_redirect     off;
+        proxy_set_header   Host $host;
+        proxy_set_header   X-Real-IP $remote_addr;
+        proxy_set_header   X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header   X-Forwarded-Host $server_name;
+        proxy_set_header   X-Forwarded-Proto $scheme;
+    }
+
+    # For the autograder (runs on localhost port 5002)
+    location /autograder {
+        proxy_pass         http://127.0.0.1:5002/autograder;
+
+        proxy_redirect     off;
+        proxy_set_header   Host $host;
+        proxy_set_header   X-Real-IP $remote_addr;
+        proxy_set_header   X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header   X-Forwarded-Host $server_name;
+        proxy_set_header   X-Forwarded-Proto $scheme;
+    }
+
+}
+```
+
+You don't need to serve static files via NGINX. The autograder web server will take care of that for you, and the overhead is negligible because of the low rate of traffic.
