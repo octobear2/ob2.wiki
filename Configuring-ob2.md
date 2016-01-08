@@ -64,7 +64,11 @@ I[2016-01-07 14:32:40,219][root] My first ob2 config
 
 ### Next steps
 
-You should look at all the key value pairs in the [default config.yaml](https://github.com/octobear2/ob2/blob/master/config/config.yaml), and override the ones that you want to change. You should add some assignments for your course, and then configure the autograder jobs for them.
+You should look at all the key value pairs in the [default config.yaml](https://github.com/octobear2/ob2/blob/master/config/config.yaml), and override the ones that you want to change. You should also:
+
+* [Configure autograder jobs](https://github.com/octobear2/ob2/wiki/Autograder-jobs)
+* [Set up GitHub integration](https://github.com/octobear2/ob2/wiki/GitHub-integration-guide)
+* [Pick a good way of storing secrets](https://github.com/octobear2/ob2/wiki/Secrets)
 
 ## Paths in config.yaml
 
