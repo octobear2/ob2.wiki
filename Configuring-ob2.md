@@ -1,3 +1,5 @@
+This article introduces ob2&rsquo;s configuration system. If you just want to see an example, check out [the example ob2 config](https://github.com/octobear2/my-ob2-config), and start from there instead.
+
 ## Octobear 2&rsquo;s configuration system
 
 There are 2 parts of ob2&rsquo;s configuration:
