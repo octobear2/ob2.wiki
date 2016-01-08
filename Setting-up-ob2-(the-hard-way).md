@@ -1,5 +1,9 @@
 The CS162 staff runs ob2 on a Ubuntu 14.04LTS AMD64 virtual machine, which is provided by EECS instructional support. These instructions have been designed for a similar host machine, but they can be adapted to another system.
 
+## Reminder: Turn off debug mode in production
+
+Don&rsquo;t forget to disable the `debug_mode` setting in production.
+
 ## Docker
 
 Docker is the most complex part of ob2&rsquo;s requirements, so we take time to explain it in detail. You should make sure that each of these requirements is satisfied by your server.
