@@ -23,3 +23,18 @@ def generate_login_list(num, minimum_length=2):
         if len(accounts) >= num:
             return accounts[:num]
 ```
+
+## Feature: Staff accounts
+
+There is a `super` column in the users table, to allow you to distinguish staff accounts from student accounts. A non-zero value of `super` has the following effects:
+
+* Shows "(Staff)" next to the user's name in the TA interface
+* Excludes grades from statistics (ranking, histogram, etc)
+
+Student accounts should have a `super` value of 0.
+
+Here is an example query that could be used to create a staff account:
+
+```sql
+INSERT INTO users (id, name, sid, login, github, email, super, grouplimit, photo) VALUES (16200000, "Peter Perfect", "16200000", "tb", "peterperfect162", "cs162@eecs.berkeley.edu", 1, 0, NULL);
+```
