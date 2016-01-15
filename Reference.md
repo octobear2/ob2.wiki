@@ -36,5 +36,6 @@ Student accounts should have a `super` value of 0.
 Here is an example query that could be used to create a staff account:
 
 ```sql
-INSERT INTO users (id, name, sid, login, github, email, super, grouplimit, photo) VALUES (16200000, "Peter Perfect", "16200000", "tb", "peterperfect162", "cs162@eecs.berkeley.edu", 1, 0, NULL);
+INSERT INTO users (id, name, sid, login, github, email, super, grouplimit, photo)
+VALUES (16200000, "Peter Perfect", "16200000", "tb", "peterperfect162", "cs162@eecs.berkeley.edu", 1, 0, NULL);
 ```
