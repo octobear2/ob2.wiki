@@ -109,11 +109,11 @@ There&rsquo;s one more Python package that you need to install, but is not avail
 
 ## GitHub Integration
 
-You need to set up GitHub OAuth in order to log in to the autograder. There are other GitHub integration points that should be configured as well. See [the GitHub integration guide](https://github.com/octobear2/ob2/wiki/GitHub-integration-guide) article for more information.
+You need to set up GitHub OAuth in order to log in to the autograder. There are other GitHub integration points that should be configured as well. See [the GitHub integration guide](GitHub-integration-guide) article for more information.
 
 ## Autograder Jobs
 
-You must configure assignments and autograder jobs before ob2 will do anything useful. See [the Autograder jobs](https://github.com/octobear2/ob2/wiki/Autograder-jobs) article for more information.
+You must configure assignments and autograder jobs before ob2 will do anything useful. See [the Autograder jobs](Autograder-jobs) article for more information.
 
 ## NGINX (or another reverse proxy)
 
