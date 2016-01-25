@@ -9,7 +9,8 @@ Check out [the example ob2 config](https://github.com/octobear2/my-ob2-config).
 
 More articles:
 
-* [Autograder jobs](https://github.com/octobear2/ob2/wiki/Autograder-jobs)
-* [Configuring ob2](https://github.com/octobear2/ob2/wiki/Configuring-ob2)
-* [GitHub integration guide](https://github.com/octobear2/ob2/wiki/GitHub-integration-guide)
-* [Secrets](https://github.com/octobear2/ob2/wiki/Secrets)
+* [Autograder jobs](Autograder-jobs)
+* [Configuring ob2](Configuring-ob2)
+* [Loading a student roster](Loading-a-student-roster)
+* [GitHub integration guide](GitHub-integration-guide)
+* [Secrets](Secrets)
