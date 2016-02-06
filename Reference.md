@@ -24,6 +24,33 @@ def generate_login_list(num, minimum_length=2):
             return accounts[:num]
 ```
 
+## Feature: The IPython shell (autograder-shell)
+
+If you run ob2 with the `--ipython` switch, it will open a IPython shell for you to run administrative tasks. As an example:
+
+```shell
+#!/bin/bash
+
+# Use our virtualenv
+source "/srv/virtualenv/ob2/bin/activate"
+
+# Get into the ob2 directory
+cd "/srv/ob2/"
+
+# Start ob2 with --ipython, using our autograder configuration directories
+python -m ob2 --ipython -C "/srv/autograder/" -C "/srv/ob2_production_config/"
+```
+
+Once inside the ob2 shell, you can import and run a lot of the ob2 functions, which will be helpful for various administrative tasks. For example, here is how you might get a list of repos in your GitHub organization:
+
+```python
+# The _get_github_admin function is already imported from ob2.util.github_api
+github = _get_github_admin()
+
+org = github.organization(config.github_organization)
+repos = list(org.iter_repos())
+```
+
 ## Feature: Staff accounts
 
 There is a `super` column in the users table, to allow you to distinguish staff accounts from student accounts. A non-zero value of `super` has the following effects:
