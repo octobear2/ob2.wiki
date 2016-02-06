@@ -69,3 +69,25 @@ from ob2.util.github_api import _assign_repo
 # Existing collaborators will NOT be deleted.
 _assign_repo("group11", ["username1", "username2"])
 ```
+
+## Adding a member to an existing group
+
+You can add a member to an existing group with 2 steps:
+
+* Insert them into the database
+* Add them to the GitHub repo
+
+```sql
+-- Add a user with ID 123 to group11
+INSERT INTO groupsusers (`group`, user) VALUES ("group11", 123);
+```
+
+Then, use the autograder-shell to give them access to the existing GitHub repo;
+
+```python
+from ob2.util.github_api import _assign_repo
+
+# Assigns a repo named "group11" to 1 student with GitHub username "rogerhub"
+# Existing collaborators will NOT be deleted.
+_assign_repo("group11", ["rogerhub"])
+```
