@@ -39,3 +39,33 @@ Here is an example query that could be used to create a staff account:
 INSERT INTO users (id, name, sid, login, github, email, super, grouplimit, photo)
 VALUES (1, "Peter Perfect", "1620000", "ta", "peterperfect162", "cs162@eecs.berkeley.edu", 1, 0, NULL);
 ```
+
+## Creating groups manually
+
+There are only 2 steps to creating a group manually:
+
+* Modify the database
+* Create the GitHub repository for the group
+
+You can just insert new groups into the `groupsusers` table, but make sure to update the `group_next_group_number` as well!
+
+```sql
+-- Create a new group named "group11" with 2 users.
+INSERT INTO groupsusers (`group`, user) VALUES ("group11", 123), ("group11", 321);
+
+-- Update the auto-incrementing "group_next_group_number" value
+-- NOTE: This value is the LARGEST EXISTING GROUP NUMBER. The name is misleading, sorry.
+UPDATE options SET value = 11 WHERE key = "group_next_group_number" LIMIT 1;
+```
+
+Then, use the autograder-shell to create their GitHub repo;
+
+```python
+from ob2.util.github_api import _assign_repo
+
+# Assigns a repo named "group11" to 2 collaborators
+# The "group11" repo will be created if it doesn't exist.
+# The GitHub users "username1" and "username2" will be added to the repo
+# Existing collaborators will NOT be deleted.
+_assign_repo("group11", ["username1", "username2"])
+```
