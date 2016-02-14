@@ -1,3 +1,7 @@
+## Adding a student roster
+
+See [the main article on student rosters](Loading-a-student-roster.md).
+
 ## Useful Python functions
 
 **Generate a list of class logins**
@@ -50,6 +54,31 @@ github = _get_github_admin()
 org = github.organization(config.github_organization)
 repos = list(org.iter_repos())
 ```
+
+## Feature: Student photos
+
+When students register, they can be prompted to upload a photo of themselves using this student photos feature. This feature can be enabled or disabled using the `student_photos_enabled` configuration option.
+
+A client-sided photo cropper is bundled with ob2, which uses Canvas2D to crop photos into a square. The photos are stored in the `photo` column of the `users` table.
+
+## Feature: Account forms
+
+You can add support for instructional account forms by enabling the `inst_account_enabled` configuration option. At UC Berkeley, each student in an EECS course receives an instructional account form PDF, which contains a username and password for their instructional course account. The usernames for CS162 take the form `cs162-aa`, where the "aa" is varied between different students. These accounts can be used to log in to instructional computing resources.
+
+Every student needs a unique value for the `login` field, regardless of whether the account forms feature is used. (This is because the login is use as the GitHub repository name.)
+
+If you would also like to use the account forms feature, you just need to configure the `inst_account_forms_path` configuration option to point to a directory with account forms PDFs in the form of `aa.pdf`, `ab.pdf`, etc.
+
+(Note: Filesystem paths are always relative to the configuration root.)
+
+**config.yaml**
+
+```yaml
+inst_account_enabled: true
+inst_account_forms_path: "inst_account_forms/"
+```
+
+Then, inside `inst_account_forms/`, you should place your account form PDFs. Octobear 2 will validate the existence of required account forms when it starts up. Check out [the example ob2 configuration](https://github.com/octobear2/my-ob2-config/) for a full example.
 
 ## Feature: Staff accounts
 
