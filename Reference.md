@@ -96,6 +96,25 @@ INSERT INTO users (id, name, sid, login, github, email, super, grouplimit, photo
 VALUES (1, "Peter Perfect", "1620000", "ta", "peterperfect162", "cs162@eecs.berkeley.edu", 1, 0, NULL);
 ```
 
+## Configuring Email
+
+To configure the email system, you'll need to register a filter on the `connect-to-smtp` hook. For example, you can insert this code in your `functions.py` to tell ob2 to connect to a local mail daemon on the loopback interface:
+
+```python
+# This function lets you tell ob2 how to connect to your SMTP server. Our cs162.eecs server has a
+# mail exchanger listening on 0.0.0.0:25, so we'll just use that one.
+@register_filter("connect-to-smtp")
+def cs162_connect_to_smtp(smtp_obj):
+    """
+    Given an instance of smtplib.SMTP, connect and/or authenticate with the desired mail exchanger
+    used to send mail. Returns smtp_obj (or a compatible object).
+
+    """
+
+    smtp_obj.connect("127.0.0.1")
+    return smtp_obj
+```
+
 ## Creating groups manually
 
 There are only 2 steps to creating a group manually:
