@@ -1,6 +1,6 @@
 ## Adding a student roster
 
-See [the main article on student rosters](Loading-a-student-roster.md).
+See [the main article on student rosters](Loading-a-student-roster).
 
 ## Useful Python functions
 
